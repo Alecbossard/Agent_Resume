@@ -1,0 +1,43 @@
+% Layout template only. Every TODO must be replaced or the unused entry removed.
+% No example is factual evidence. Keep this as a one-column text document.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=*,nosep,topsep=3pt}
+\newcommand{\cvsection}[1]{\vspace{7pt}{\large\bfseries #1}\par\vspace{2pt}\hrule\vspace{4pt}}
+\begin{document}
+{\LARGE\bfseries TODO Full Name}\par
+TODO City, Country | TODO verified email\par
+% Add only verified, wanted links and phone; remove absent fields.
+% Escape special LaTeX characters, including &, %, # and _ in visible text.
+
+\cvsection{Education}
+\textbf{TODO Institution}\par
+TODO Exact degree and specialization | TODO Dates\par
+
+\cvsection{Experience}
+\textbf{TODO Role, Organization} | TODO Dates\par
+\begin{itemize}
+  \item TODO Verified contribution, technical method and supported output.
+  \item TODO Relevant verified evidence with accurately scoped results.
+\end{itemize}
+
+\cvsection{Projects}
+\textbf{TODO Selected project}\par
+\begin{itemize}
+  \item TODO Actual contribution and method, grounded in the profile.
+  \item TODO Verified output or evaluation; include a metric only if supported.
+\end{itemize}
+
+\cvsection{Technical Skills}
+\textbf{TODO Relevant category:} TODO Supported skills only.\par
+\end{document}
