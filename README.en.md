@@ -9,6 +9,9 @@ helpers. Codex writes and reviews the application in your session. The scripts
 only prepare files, extract offers, compile LaTeX and run basic PDF checks. They
 do not call a model, search for jobs or submit applications. ResuMax is optional.
 
+> This workflow helped me secure internship interviews at **Airbus, Dassault,
+> Toyota and Laelaps AI**.
+
 ## Quick start
 
 Install Git, Python 3.10+, an agent with access to the folder, and LaTeX/Poppler
