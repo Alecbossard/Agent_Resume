@@ -6,9 +6,6 @@ Une méthode simple pour préparer une candidature avec Codex : des fichiers loc
 des règles de rédaction et quelques commandes Python. Les documents sont adaptés
 à votre expérience réelle, sans inventer de compétences ou de résultats.
 
-> Ce workflow m'a permis d'obtenir des entretiens de stage chez **Airbus,
-> Dassault, Toyota et Laelaps AI**.
-
 [English quick start](README.en.md) · [Installation détaillée](docs/SETUP.md) ·
 [Règles CV](rules/resume_rules.md) · [Guide lettre](COVER_LETTER_GUIDE.md)
 
