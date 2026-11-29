@@ -10,7 +10,7 @@ Keep the filled copy at `jobs/offers.md` (ignored by Git).
 Company: TODO
 Team: TODO or Not provided
 Location / remote policy: TODO or Not provided
-Original URL: TODO (only a real original posting URL, if available)
+Original URL: TODO (complete URL of the official job detail)
 Posting or retrieval date: TODO or Not provided
 Availability / deadline: TODO or Not provided
 Duration / start date: TODO or Not provided
