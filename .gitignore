@@ -14,6 +14,11 @@
 !/scripts/
 !/tests/
 !/docs/
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/checks.yml
 
 # Defense in depth inside the public directories.
 __pycache__/

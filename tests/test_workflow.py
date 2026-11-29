@@ -215,12 +215,14 @@ class PrivacyTests(unittest.TestCase):
     def test_private_and_binary_paths_are_blocked(self):
         for path in ("profile/master_profile.md", "applications/A001/resume.tex",
                      "jobs/offers.docx", ".env", "templates/resume.pdf",
-                     "resumes/original.tex", "scripts/__pycache__/file.pyc"):
+                     "resumes/original.tex", "scripts/__pycache__/file.pyc",
+                     ".github/private.md", ".github/workflows/other.yml"):
             with self.subTest(path=path):
                 self.assertFalse(public.allowed_path(path))
 
     def test_public_paths_are_allowed(self):
-        for path in ("README.md", "templates/resume.tex", "scripts/workflow.py"):
+        for path in ("README.md", "templates/resume.tex", "scripts/workflow.py",
+                     ".github/workflows/checks.yml"):
             self.assertTrue(public.allowed_path(path))
 
     def test_email_guard_allows_only_example_domains(self):

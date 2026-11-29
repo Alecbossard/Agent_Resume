@@ -1,0 +1,42 @@
+name: Toolkit checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out the toolkit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up the minimum supported Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.10"
+      - name: Check published files
+        run: python scripts/check_public.py --tracked
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Install PDF tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra lmodern poppler-utils
+      - name: Build and check the fictional application
+        run: python scripts/demo.py
+      - name: Upload the fictional PDFs and QA report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: fictional-application
+          if-no-files-found: error
+          path: |
+            tmp/resume-demo-*/applications/A001/*_CV.pdf
+            tmp/resume-demo-*/applications/A001/*_Cover_Letter.pdf
+            tmp/resume-demo-*/applications/A001/qa/automated.md

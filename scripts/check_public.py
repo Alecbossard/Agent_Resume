@@ -13,6 +13,7 @@ from pathlib import PurePosixPath
 PUBLIC_FILES = {
     ".gitignore", ".gitattributes", "README.md", "README.en.md", "LICENSE",
     "AGENTS.md", "COVER_LETTER_GUIDE.md", "CONTRIBUTING.md",
+    ".github/workflows/checks.yml",
 }
 PUBLIC_DIRS = {"rules", "templates", "prompts", "scripts", "tests", "docs"}
 TEXT_EXTENSIONS = {".md", ".py", ".tex"}
