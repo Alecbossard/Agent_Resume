@@ -1,0 +1,31 @@
+% Fictional demonstration of templates/cover_letter.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+\begin{document}
+{\LARGE\bfseries Maya Rivera}\par
+Lyon, France | maya.rivera@example.org\par
+\textit{Fictional example}\par
+\vspace{4pt}
+\textbf{Robotics Software Intern -- Juniper Robotics Lab}\par
+Dear Hiring Manager,
+
+I am applying for the Robotics Software Intern role at Juniper Robotics Lab. I am pursuing a master's degree in Robotics Engineering and would like to work on the Python tools your team uses to compare mobile robot simulation logs with reference trajectories. I am especially interested in the connection between a failure reported in a log and a test case another engineer can reproduce.
+
+At Cedar Teaching Lab, I wrote a Python utility that compared simulator telemetry with reference trajectories and flagged missing timestamps. I added pytest cases for missing timestamps and empty inputs so those cases could be checked again when the utility changed. When simulator resets failed, I worked with two teammates to reproduce the behavior and wrote down the steps in Git. That experience fits the work described in your posting on simulation failure cases and the documentation that goes with them.
+
+For a warehouse robot course project, I implemented a waypoint controller and added a test for a blocked corridor. I recorded the starting pose, simulation seed and expected stop condition so teammates could run the same test. My ROS 2 lab work involved inspecting topics and replaying recorded sensor data. I would bring that familiarity to your test environment and build on it as I learn how your team maintains its nodes.
+
+I would be glad to discuss how I structured the telemetry checks. For a new simulation failure, I would start by recording the conditions that trigger it so a teammate can repeat the case. Thank you for considering my application.
+
+Sincerely,\par
+Maya Rivera
+\end{document}

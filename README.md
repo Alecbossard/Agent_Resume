@@ -22,6 +22,23 @@ aucun appel à un modèle ou à un service externe. Ils ne cherchent pas d'offre
 n'envoient aucune candidature. ResuMax est optionnel ; aucune connexion MCP ni clé
 API n'est nécessaire aux scripts.
 
+## Exemple fictif reproductible
+
+Maya postule à un stage en logiciel robotique. L'exemple montre comment son
+expérience en simulation répond aux exigences Python et tests, et comment le
+dossier signale le manque d'expérience sur robot physique.
+
+> **Extrait du CV** — Wrote a Python utility to compare simulator telemetry with
+> reference trajectories and flag missing timestamps.
+
+| Entrées | Analyse | Documents |
+| --- | --- | --- |
+| [Profil](docs/example/profile.md) et [annonce](docs/example/offer.md) | [Preuves et écarts](docs/example/proposal.md) | [CV LaTeX](docs/example/resume.tex), [lettre LaTeX](docs/example/cover_letter.tex) et [contrôle](docs/example/qa.md) |
+
+Avec LaTeX et Poppler installés, lancez `python scripts/demo.py` depuis la racine.
+Le script produit les deux PDF, le texte extrait et les images de contrôle dans
+un nouveau dossier `tmp/resume-demo-*/` ignoré par Git.
+
 ## Démarrer
 
 Prérequis : Git, Python **3.10+**, un agent ayant accès au dossier (Codex recommandé),
