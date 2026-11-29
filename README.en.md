@@ -9,6 +9,15 @@ helpers. Codex writes and reviews the application in your session. The scripts
 only prepare files, extract offers, compile LaTeX and run basic PDF checks. They
 do not call a model, search for jobs or submit applications. ResuMax is optional.
 
+## Reproducible fictional example
+
+See how a fictional robotics candidate's [profile](docs/example/profile.md) and
+[posting](docs/example/offer.md) lead to an [evidence map](docs/example/proposal.md),
+a [CV](docs/example/resume.tex) and a [cover letter](docs/example/cover_letter.tex).
+The [review notes](docs/example/qa.md) explain what was checked.
+With LaTeX and Poppler installed, run `python scripts/demo.py` to build both PDFs
+and run QA in a fresh Git-ignored `tmp/resume-demo-*/` directory.
+
 ## Quick start
 
 Install Git, Python 3.10+, an agent with access to the folder, and LaTeX/Poppler

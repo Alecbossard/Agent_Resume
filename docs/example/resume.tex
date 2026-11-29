@@ -1,0 +1,44 @@
+% Fictional demonstration of templates/resume.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=*,nosep,topsep=3pt}
+\newcommand{\cvsection}[1]{\vspace{7pt}{\large\bfseries #1}\par\vspace{2pt}\hrule\vspace{4pt}}
+\begin{document}
+{\LARGE\bfseries Maya Rivera}\par
+Lyon, France | maya.rivera@example.org\par
+\smallskip
+\textit{Fictional example}\par
+
+\cvsection{Education}
+\textbf{Lakeside Technical University}\par
+Master's degree in Robotics Engineering | Sep 2025 -- Jun 2027 (expected)\par
+
+\cvsection{Experience}
+\textbf{Robotics Software Assistant, Cedar Teaching Lab} | May -- Aug 2026\par
+\begin{itemize}
+  \item Wrote a Python utility to compare simulator telemetry with reference trajectories and flag missing timestamps.
+  \item Added pytest cases for missing timestamps and empty inputs.
+  \item Reproduced simulator reset failures with two teammates and recorded the steps in Git.
+\end{itemize}
+
+\cvsection{Projects}
+\textbf{Warehouse robot simulator}\par
+\begin{itemize}
+  \item Implemented a Python waypoint controller and added a blocked-corridor test.
+  \item Recorded the simulator seed, starting pose and expected stop condition so teammates could repeat the test.
+\end{itemize}
+
+\cvsection{Technical Skills}
+\textbf{Software:} Python, pytest, Git\par
+\textbf{Robotics:} waypoint control, simulator telemetry, ROS 2 topic inspection and sensor replay (lab)\par
+\end{document}
