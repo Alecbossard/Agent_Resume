@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
@@ -219,13 +220,30 @@ def build(root, identifier, stem):
         if destination.exists():
             raise ValueError(f"{destination.name} exists. Archive the prior output before rebuilding.")
         outputs.append((source, destination))
-    build_dir = application / "build"
-    build_dir.mkdir(exist_ok=True)
+    build_root = application / "build"
+    build_root.mkdir(exist_ok=True)
+    build_dir = Path(tempfile.mkdtemp(prefix="attempt-", dir=build_root))
     for source, destination in outputs:
-        for _ in range(2):
-            run(["pdflatex", "-no-shell-escape", "-interaction=nonstopmode",
-                 "-halt-on-error", f"-output-directory={build_dir}", source], application)
-        shutil.copyfile(build_dir / Path(source).with_suffix(".pdf").name, destination)
+        try:
+            for _ in range(2):
+                run(["pdflatex", "-no-shell-escape", "-interaction=nonstopmode",
+                     "-halt-on-error", f"-output-directory={build_dir}", source], application)
+        except (ValueError, subprocess.TimeoutExpired) as error:
+            raise ValueError(f"Could not compile {source}. Inspect the logs in {build_dir}.") from error
+
+    published = []
+    try:
+        for source, destination in outputs:
+            with (build_dir / Path(source).with_suffix(".pdf").name).open("rb") as compiled:
+                with destination.open("xb") as output:
+                    published.append(destination)
+                    shutil.copyfileobj(compiled, output)
+    except OSError:
+        for destination in published:
+            destination.unlink()
+        raise
+
+    for destination in published:
         print(f"Built applications/{identifier}/{destination.name}")
     print("Run qa next. Compilation success alone does not make an application ready.")
 
