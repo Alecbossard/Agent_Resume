@@ -24,6 +24,7 @@ Use `python3` or `py -3` if needed. Fill `profile/master_profile.md` with your o
 verified facts and evidence. Remove form instructions and TODOs; omit optional
 fields or mark unknown facts as Not provided. Replace the sample in `jobs/offers.md`
 with a real posting under a unique heading such as `## [A001] Exact role title`.
+Include the complete official job-detail URL.
 Keep full responsibilities, required and preferred qualifications distinct.
 
 Alternatively use `jobs/offers.docx`, which takes precedence when present. Apply
@@ -40,6 +41,10 @@ replacing A001 with your actual ID. Ask for the proposal, VERIFIED/PARTIAL/GAP
 mapping, completed CV, matching letter, compilation and factual/text/visual QA.
 [AGENTS.md](AGENTS.md) defines the workflow. The agent must follow the
 [CV rules](rules/resume_rules.md) and [letter guide](COVER_LETTER_GUIDE.md).
+Before drafting, the agent verifies the exact official listing and saves its full
+text in the private application folder. See the
+[capture procedure](docs/OFFER_VERIFICATION.md) for the required evidence and
+when drafting must pause.
 
 Selecting one job authorizes the complete preparation without a separate proposal
 approval. Essential missing facts still require clarification. Do not treat
@@ -56,7 +61,7 @@ Use your name and a short role in the ASCII filename stem. The document itself
 keeps your name's correct spelling. Existing application folders and final PDFs
 are preserved: move old PDFs into an `archive/` subfolder before rebuilding.
 
-Expected private output under `applications/A001/`: `job.md`, `proposal.md`,
+Expected private output under `applications/A001/`: `job.md`, `offer-sources/`, `proposal.md`,
 `resume.tex`, `cover_letter.tex`, `First_Last_TargetRole_CV.pdf`,
 `First_Last_TargetRole_Cover_Letter.pdf`, `qa.md`, and `qa/` with extracted text,
 rendered pages and automated checks. Proposal and manual QA are written by the

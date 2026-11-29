@@ -53,7 +53,7 @@ Remplacez le contenu de `jobs/offers.md` par une véritable annonce, avec ce for
 
 Company: Nom de l'entreprise
 Location: Localisation indiquée dans l'annonce
-Original URL: URL réelle de l'annonce, si disponible
+Original URL: URL complète de l'annonce officielle
 
 ### Responsibilities
 Texte original des missions.
@@ -91,9 +91,14 @@ d'une candidature existante. Il crée seulement `job.md`, `resume.tex` et
 Ouvrez **ce dossier cloné** dans Codex, puis envoyez :
 
 > Traite uniquement [A001] en suivant AGENTS.md. Prépare la proposition et la
-> couverture VERIFIED/PARTIAL/GAP, puis un nouveau CV et sa lettre. Compile les
+> couverture VERIFIED/PARTIAL/GAP après vérification et capture de l'annonce
+> officielle, puis un nouveau CV et sa lettre. Compile les
 > deux, vérifie les faits, le texte extrait et le rendu visuel. Présente les
 > documents et les limites ensemble. N'invente rien et n'envoie aucune candidature.
+
+Suivez la [procédure de vérification](docs/OFFER_VERIFICATION.md) pour conserver
+le texte complet dans le dossier privé de la candidature. Si l'annonce ne peut
+pas être vérifiée, la rédaction attend une source officielle lisible.
 
 Le [prompt complet](prompts/02_tailor.md) est également disponible. Remplacez
 toujours A001 par votre ID. La sélection autorise la préparation complète sans
@@ -126,6 +131,7 @@ automatique réussi ne garantit pas l'acceptation par un ATS.
 ```text
 applications/A001/                 # dossier privé, ignoré par Git
   job.md                          # seulement l'offre sélectionnée
+  offer-sources/                  # copies datées de l'annonce officielle
   proposal.md                     # rédigé par l'agent : choix, preuves et écarts
   resume.tex
   cover_letter.tex

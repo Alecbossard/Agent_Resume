@@ -98,7 +98,7 @@ isolés dans des dossiers temporaires et n'utilisent pas votre profil.
 | --- | --- |
 | `python` introuvable | Essayez `python3` ou `py -3` ; vérifiez le PATH. |
 | Outil PDF manquant | Installez LaTeX/Poppler et rouvrez le terminal après avoir ajusté le PATH. |
-| Package `.sty` manquant | Consultez `applications/<ID>/build/*.log`, puis installez le package via votre distribution LaTeX. |
+| Package `.sty` manquant | Consultez le dossier `applications/<ID>/build/attempt-*/` indiqué par la commande, puis installez le package via votre distribution LaTeX. |
 | Aucun en-tête trouvé dans Word | Appliquez Heading 1/2 (Titre 1/2) aux paragraphes `[A001] Titre`. Un texte simplement en gras ne suffit pas. |
 | Doublon d'identifiant | Donnez un ID unique à chaque en-tête ; les mentions dans le corps sont autorisées. |
 | Markdown ignoré | `jobs/offers.docx` est prioritaire s'il existe ; gardez une seule source active. |
