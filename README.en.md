@@ -17,6 +17,8 @@ a [CV](docs/example/resume.tex) and a [cover letter](docs/example/cover_letter.t
 The [review notes](docs/example/qa.md) explain what was checked.
 With LaTeX and Poppler installed, run `python scripts/demo.py` to build both PDFs
 and run QA in a fresh Git-ignored `tmp/resume-demo-*/` directory.
+Successful [GitHub Actions runs](https://github.com/Alecbossard/Agent_Resume/actions/workflows/checks.yml)
+also provide both PDFs and the report as the `fictional-application` artifact.
 
 ## Quick start
 

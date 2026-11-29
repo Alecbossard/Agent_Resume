@@ -38,6 +38,8 @@ dossier signale le manque d'expérience sur robot physique.
 Avec LaTeX et Poppler installés, lancez `python scripts/demo.py` depuis la racine.
 Le script produit les deux PDF, le texte extrait et les images de contrôle dans
 un nouveau dossier `tmp/resume-demo-*/` ignoré par Git.
+Les exécutions réussies de [GitHub Actions](https://github.com/Alecbossard/Agent_Resume/actions/workflows/checks.yml)
+fournissent aussi les deux PDF et le rapport à télécharger sous `fictional-application`.
 
 ## Démarrer
 
@@ -181,7 +183,7 @@ Avant de contribuer ou publier une modification :
 
 ```sh
 python -m unittest discover -s tests -v
-git add README.md README.en.md AGENTS.md COVER_LETTER_GUIDE.md CONTRIBUTING.md LICENSE .gitignore .gitattributes rules templates prompts scripts docs tests
+git add README.md README.en.md AGENTS.md COVER_LETTER_GUIDE.md CONTRIBUTING.md LICENSE .gitignore .gitattributes rules templates prompts scripts docs tests .github/workflows/checks.yml
 python scripts/check_public.py --tracked
 git diff --cached
 ```
