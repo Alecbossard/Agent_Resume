@@ -181,6 +181,35 @@ class ApplicationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "stems"):
                 workflow.qa(self.root, "A001")
 
+    def test_build_can_retry_after_the_letter_fails(self):
+        self.complete_inputs()
+        with contextlib.redirect_stdout(io.StringIO()):
+            workflow.select(self.root, "A001")
+        app = self.root / "applications/A001"
+        (app / "resume.tex").write_text("Valid", encoding="utf-8")
+        letter = app / "cover_letter.tex"
+        letter.write_text("Invalid", encoding="utf-8")
+
+        def compile_pdf(args, cwd):
+            source = cwd / args[-1]
+            if source.read_text(encoding="utf-8") == "Invalid":
+                raise ValueError("Compiler failed")
+            build_dir = Path(args[-2].split("=", 1)[1])
+            (build_dir / source.with_suffix(".pdf").name).write_bytes(b"compiled")
+
+        with patch.object(workflow.shutil, "which", return_value="pdflatex"):
+            with patch.object(workflow, "run", side_effect=compile_pdf):
+                with self.assertRaisesRegex(ValueError, "cover_letter.tex"):
+                    workflow.build(self.root, "A001", "First_Last_Intern")
+                self.assertEqual(list(app.glob("*.pdf")), [])
+                letter.write_text("Valid", encoding="utf-8")
+                with contextlib.redirect_stdout(io.StringIO()):
+                    workflow.build(self.root, "A001", "First_Last_Intern")
+        self.assertEqual(
+            {path.name for path in app.glob("*.pdf")},
+            {"First_Last_Intern_CV.pdf", "First_Last_Intern_Cover_Letter.pdf"},
+        )
+
 
 class PrivacyTests(unittest.TestCase):
     def test_private_and_binary_paths_are_blocked(self):
